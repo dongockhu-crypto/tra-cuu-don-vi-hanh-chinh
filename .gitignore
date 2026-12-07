@@ -1,0 +1,19 @@
+*.tmp
+*.temp
+~$*.xlsx
+~$*.docx
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+*.log
+desktop.ini
+Thumbs.db
+
+# Thư mục tạm chờ dọn dẹp
+_DA_XOA_TAM/
+
+# Dữ liệu nguồn thô & bản sao lưu cục bộ (chỉ giữ đồng bộ trên Google Drive, không đẩy lên GitHub Pages)
+*.xlsx
+index.offline-v1.bak.html
+data/sources/

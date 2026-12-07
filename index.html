@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hệ Thống Tra Cứu &amp; Bản Đồ GIS Đơn Vị Hành Chính Việt Nam (34 Tỉnh/TP – 3.321 Cấp Xã – 48.030 Thôn/TDP)</title>
+  <meta name="description" content="Cổng tra cứu đơn vị hành chính Việt Nam 3 cấp sau sáp nhập 2025: 34 Tỉnh/TP, 3.321 Xã/Phường/Đặc khu, 48.030 Thôn/TDP kết hợp bản đồ GIS và dữ liệu sapnhap.bando.com.vn.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./assets/css/app.css">
+</head>
+<body>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="spinner" aria-hidden="true"></div>
+  <div style="font-weight:700;font-size:14.5px;color:var(--color-heading);">Đang khởi tạo CSDL 34 Tỉnh/TP • 3.321 Cấp xã • Bản đồ GIS...</div>
+  <div style="font-size:12px;color:var(--color-muted-foreground);">Kiến trúc Modular Static API • Đồng bộ 100% sapnhap.bando.com.vn</div>
+</div>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="app-shell">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+    <div class="sidebar-brand">
+      <div class="brand-mark" aria-hidden="true">VN</div>
+      <div>
+        <div class="brand-title">Đơn Vị Hành Chính</div>
+        <div class="brand-sub">GIS &amp; CSDL 3 Cấp (2025–2026)</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" role="tablist">
+      <div class="nav-section-label">Phân hệ tra cứu</div>
+      <button class="nav-btn active" data-tab="overview" role="tab" aria-selected="true">
+        <span class="nav-btn-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Tổng quan (00)</span>
+        </span>
+        <span class="nav-pill">34</span>
+      </button>
+
+      <button class="nav-btn" data-tab="map" role="tab" aria-selected="false">
+        <span class="nav-btn-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          <span>Bản đồ GIS 3 cấp</span>
+        </span>
+        <span class="nav-pill nav-pill-accent">GIS</span>
+      </button>
+
+      <button class="nav-btn" data-tab="explorer" role="tab" aria-selected="false">
+        <span class="nav-btn-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="18" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>
+          <span>34 Tỉnh / TP</span>
+        </span>
+        <span class="nav-pill">3.321</span>
+      </button>
+
+      <button class="nav-btn" data-tab="search" role="tab" aria-selected="false">
+        <span class="nav-btn-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Tìm kiếm Cũ ↔ Mới</span>
+        </span>
+        <span class="nav-pill">48.030</span>
+      </button>
+
+      <button class="nav-btn" data-tab="comments" role="tab" aria-selected="false">
+        <span class="nav-btn-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Nhật ký rà soát</span>
+        </span>
+        <span class="nav-pill">3.812</span>
+      </button>
+
+      <div class="nav-section-label" style="margin-top:8px;">Liên kết chính thức</div>
+      <a class="nav-btn" href="https://sapnhap.bando.com.vn/" target="_blank" rel="noopener noreferrer">
+        <span class="nav-btn-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>sapnhap.bando.com.vn</span>
+        </span>
+      </a>
+      <a class="nav-btn" href="https://docs.google.com/spreadsheets/d/185BxmSbkVS6Gr0Z6lNc_VhmM0XlsWqDpFjEWLUsfk04/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">
+        <span class="nav-btn-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Google Sheets Thôn/TDP</span>
+        </span>
+      </a>
+      <a class="nav-btn" href="./data/meta.json" target="_blank" rel="noopener noreferrer">
+        <span class="nav-btn-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Static API (meta.json)</span>
+        </span>
+      </a>
+    </nav>
+
+    <div class="sidebar-status">
+      <div class="status-row"><strong>Đối soát sáp nhập</strong><span style="font-family:var(--font-mono);font-weight:700;color:var(--color-primary);">100,0%</span></div>
+      <div class="progress-mini"><div class="progress-mini-fill" style="width:100%;"></div></div>
+      <div>3.321 / 3.321 cấp xã khớp QĐ 19</div>
+      <div style="color:var(--color-success);font-weight:600;display:flex;align-items:center;gap:5px;">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Đã vá 75 mã Sơn La &amp; NFC</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN AREA -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-crumb" id="pageTitle">Tổng quan Toàn quốc (34 Tỉnh/TP • NQ 202/2025/QH15)</div>
+      </div>
+
+      <div class="topbar-search">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="quickGlobalSearch" placeholder="Tìm nhanh tên xã mới, tên xã cũ, mã ĐVHC... (Enter)" aria-label="Tìm nhanh toàn quốc">
+        <span class="kbd-hint" aria-hidden="true">Ctrl K</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn btn-sm" id="themeToggle" aria-label="Chuyển chế độ Sáng hoặc Tối">
+          <span id="themeIconWrap"></span>
+          <span id="themeLabel">Tối</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- TAB 1: OVERVIEW -->
+      <section id="panel-overview" class="panel active" role="tabpanel">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Top 12 Tỉnh / Thành phố
+              </h2>
+              <select id="ovChartMetric" class="select" aria-label="Chọn chỉ số xếp hạng">
+                <option value="hamletEntered">Theo số Thôn / TDP</option>
+                <option value="population2025">Theo Dân số 2025</option>
+                <option value="areaKm2">Theo Diện tích (km²)</option>
+                <option value="density">Theo Mật độ dân cư</option>
+                <option value="communeCount">Theo số ĐVHC cấp xã</option>
+              </select>
+            </div>
+            <div class="card-body" id="chartTopProvinces"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                Cơ cấu loại hình đơn vị dưới cấp xã
+              </h2>
+              <span style="font-size:11.5px;color:var(--color-muted-foreground);">Trên 48.030 đơn vị</span>
+            </div>
+            <div class="card-body" id="chartHamletTypes"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header">
+            <h2 class="card-title">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              Bảng Tổng Hợp Hợp Nhất 34 Tỉnh / Thành Phố (QĐ 19/2025/QĐ-TTg)
+            </h2>
+            <div class="filter-bar">
+              <input type="search" id="ovSearch" class="input" placeholder="Lọc mã, tên tỉnh mới/cũ, trụ sở..." style="width:230px;">
+              <select id="ovLevelFilter" class="select" aria-label="Lọc theo cấp">
+                <option value="">Tất cả cấp</option>
+                <option value="Thành phố Trung ương">Thành phố Trung ương</option>
+                <option value="Tỉnh">Tỉnh</option>
+              </select>
+              <button class="btn btn-sm" id="ovExportCsv">Xuất CSV hợp nhất</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="ovTable">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="code" tabindex="0">Mã</th>
+                  <th class="sortable" data-sort="name" tabindex="0">Tên Tỉnh / TP</th>
+                  <th>Sáp nhập từ (ĐVHC cũ)</th>
+                  <th class="sortable num" data-sort="areaKm2" tabindex="0">Diện tích (km²)</th>
+                  <th class="sortable num" data-sort="population2025" tabindex="0">Dân số 2025</th>
+                  <th class="sortable num" data-sort="density" tabindex="0">Mật độ (/km²)</th>
+                  <th class="sortable num" data-sort="communeCount" tabindex="0">Cấp xã</th>
+                  <th class="sortable num" data-sort="hamletEntered" tabindex="0">Thôn/TDP</th>
+                  <th>Bản đồ &amp; Nguồn</th>
+                </tr>
+              </thead>
+              <tbody id="ovTbody"></tbody>
+              <tfoot id="ovTfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Tài liệu pháp lý &amp; Nguồn dữ liệu đối chiếu</h2>
+          </div>
+          <div class="card-body" id="nationalRefsBody"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5 (POSITION 2): INTERACTIVE GIS MAP -->
+      <section id="panel-map" class="panel" role="tabpanel">
+        <div class="gis-toolbar">
+          <div class="filter-bar">
+            <label for="gisMetricSelect" style="font-weight:600;font-size:12.5px;">Lớp chuyên đề:</label>
+            <select id="gisMetricSelect" class="select">
+              <option value="density" selected>Mật độ dân cư (người/km²)</option>
+              <option value="population2025">Dân số 2025 (người)</option>
+              <option value="areaKm2">Diện tích tự nhiên (km²)</option>
+              <option value="hamletEntered">Số lượng Thôn / TDP</option>
+              <option value="communeCount">Số lượng ĐVHC cấp xã</option>
+            </select>
+            <label for="gisBaseSelect" style="font-weight:600;font-size:12.5px;">Nền bản đồ:</label>
+            <select id="gisBaseSelect" class="select">
+              <option value="osm">OpenStreetMap</option>
+              <option value="satellite">Ảnh vệ tinh (Esri)</option>
+              <option value="vector">Chỉ ranh giới Vector (Nhẹ/Offline)</option>
+            </select>
+          </div>
+          <div class="filter-bar">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="gisShowCommunes" checked> Hiện ranh giới 3.321 cấp Xã
+            </label>
+            <select id="gisProvinceJump" class="select" aria-label="Đi tới tỉnh trên bản đồ"></select>
+            <button class="btn btn-sm" id="gisResetViewBtn">Toàn cảnh Việt Nam</button>
+          </div>
+        </div>
+
+        <div class="gis-layout">
+          <div class="gis-map-card">
+            <div class="gis-map-header">
+              <span id="mapInsightSummary" aria-live="polite">Đang tải bản đồ 34 tỉnh/thành phố Việt Nam...</span>
+              <span class="badge badge-teal">Đồng bộ 2 chiều</span>
+            </div>
+            <div id="gisMap" role="region" aria-label="Bản đồ ranh giới 34 tỉnh, thành phố Việt Nam sau sáp nhập 2025"></div>
+            <div class="gis-legend">
+              <div class="legend-scale" id="gisLegendScale"></div>
+              <div style="color:var(--color-muted-foreground);">Viền cam (<span style="color:var(--color-accent);font-weight:700;">#EA580C</span>): Tỉnh đang chọn</div>
+            </div>
+          </div>
+
+          <aside class="gis-inspector" aria-label="Thông tin chi tiết tỉnh đang chọn trên bản đồ">
+            <div class="gis-inspector-head" id="gisInspectorHead"></div>
+            <div class="gis-inspector-body">
+              <div id="gisInspectorStats" style="display:flex;flex-direction:column;gap:9px;"></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <strong style="font-size:12.5px;">Danh sách Cấp xã trực thuộc</strong>
+                <span class="badge badge-gray" id="gisCommuneCount">0</span>
+              </div>
+              <input type="search" id="gisCommuneFilter" class="input" placeholder="Lọc xã/phường mới hoặc tên cũ...">
+              <div class="gis-commune-list" id="gisCommuneList"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: 34 PROVINCES EXPLORER -->
+      <section id="panel-explorer" class="panel" role="tabpanel">
+        <div class="explorer-toolbar">
+          <div class="seg-group" role="group" aria-label="Chế độ xem">
+            <button class="seg-btn active" id="modeTreeBtn">Phân cấp 3 cột</button>
+            <button class="seg-btn" id="modeSheetBtn">Bảng phẳng (Trang tính gốc)</button>
+          </div>
+          <div class="filter-bar">
+            <span id="expActiveProvinceSummary" style="font-size:12.5px;color:var(--color-muted-foreground);font-weight:600;"></span>
+            <button class="btn btn-sm" id="expExportProvinceCsv">CSV tỉnh này</button>
+            <button class="btn btn-sm" id="expExportProvinceJson">JSON tỉnh này</button>
+          </div>
+        </div>
+
+        <div id="explorerTreeView" class="explorer-grid">
+          <div class="col-box">
+            <div class="col-head">
+              <div class="col-head-row">
+                <strong>34 Tỉnh / Thành phố</strong>
+                <span class="badge badge-gray" id="provListCount">34</span>
+              </div>
+              <input type="search" id="provFilterInput" class="input" placeholder="Lọc tỉnh mới/cũ...">
+            </div>
+            <div class="col-list" id="provList"></div>
+          </div>
+
+          <div class="col-box">
+            <div class="col-head">
+              <div class="col-head-row">
+                <strong id="communeColTitle">Đơn vị cấp xã</strong>
+                <span class="badge badge-teal" id="communeListCount">0</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <input type="search" id="communeFilterInput" class="input" placeholder="Tìm mã, tên mới/cũ..." style="flex:1;min-width:0;">
+                <select id="communeTypeFilter" class="select" style="width:92px;" aria-label="Loại cấp xã">
+                  <option value="">Tất cả</option>
+                  <option value="Phường">Phường</option>
+                  <option value="Xã">Xã</option>
+                  <option value="Đặc khu">Đặc khu</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-list" id="communeList"></div>
+          </div>
+
+          <div class="col-box col-hamlets">
+            <div class="detail-banner" id="communeDetailBanner"></div>
+            <div class="col-head" style="border-top:none;">
+              <div class="col-head-row">
+                <strong>Danh sách Thôn / TDP / Ấp / Khu phố</strong>
+                <input type="search" id="hamletFilterInput" class="input" placeholder="Lọc trong đơn vị này..." style="width:190px;max-width:100%;">
+              </div>
+            </div>
+            <div class="table-wrap" style="flex:1;overflow-y:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:52px;" class="num">STT</th>
+                    <th>Tên đơn vị dưới cấp xã</th>
+                    <th>Nguồn / Ghi chú (Cột E)</th>
+                    <th style="width:116px;">Ghi chú ô</th>
+                  </tr>
+                </thead>
+                <tbody id="hamletTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="explorerSheetView" class="card" style="display:none;">
+          <div class="card-header">
+            <div class="filter-bar">
+              <label for="sheetSelect" style="font-weight:600;font-size:12.5px;">Trang tính:</label>
+              <select id="sheetSelect" class="select"></select>
+              <input type="search" id="sheetFilterInput" class="input" placeholder="Lọc nhanh trong trang tính..." style="width:230px;">
+            </div>
+            <div id="sheetMetaInfo" style="font-size:12px;color:var(--color-muted-foreground);font-weight:600;"></div>
+          </div>
+          <div class="table-wrap" style="max-height:calc(100vh - 280px);overflow-y:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="num" style="width:58px;">Dòng</th>
+                  <th style="width:82px;">Mã</th>
+                  <th style="width:210px;">Xã / Phường</th>
+                  <th class="num" style="width:72px;">SL/STT</th>
+                  <th>Thôn / TDP / Sáp nhập từ</th>
+                  <th>Nguồn / Ghi chú (Cột E)</th>
+                  <th style="width:105px;">Ghi chú ô</th>
+                </tr>
+              </thead>
+              <tbody id="sheetTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="sheetPager"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GLOBAL SEARCH -->
+      <section id="panel-search" class="panel" role="tabpanel">
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-body">
+            <div class="filter-bar" style="gap:8px;">
+              <input type="search" id="gsQuery" class="input" placeholder="Nhập tên xã/phường mới, tên ĐVHC cũ (sáp nhập từ), tên thôn/TDP hoặc mã 5 số..." style="flex:1;min-width:260px;">
+              <select id="gsProvince" class="select" style="max-width:205px;" aria-label="Lọc theo tỉnh"></select>
+              <select id="gsScope" class="select" aria-label="Phạm vi tìm kiếm">
+                <option value="commune" selected>Cấp xã (Tên mới + Tên cũ)</option>
+                <option value="old_name">Chỉ đối chiếu Tên cũ (Sáp nhập từ)</option>
+                <option value="hamlet">Chỉ Thôn / TDP / Ấp (48.030)</option>
+                <option value="all">Tất cả (Cấp xã + Thôn/TDP)</option>
+              </select>
+              <select id="gsCommuneType" class="select" aria-label="Loại cấp xã">
+                <option value="">Mọi loại cấp xã</option>
+                <option value="Xã">Xã</option>
+                <option value="Phường">Phường</option>
+                <option value="Đặc khu">Đặc khu</option>
+              </select>
+              <select id="gsHamletType" class="select" aria-label="Loại dưới xã">
+                <option value="">Mọi loại dưới xã</option>
+                <option value="Thôn">Thôn</option>
+                <option value="Tổ dân phố">Tổ dân phố</option>
+                <option value="Ấp">Ấp</option>
+                <option value="Khu phố">Khu phố</option>
+                <option value="Bản">Bản</option>
+                <option value="Xóm">Xóm</option>
+                <option value="Khóm">Khóm</option>
+                <option value="Khu vực">Khu vực</option>
+                <option value="Buôn">Buôn</option>
+                <option value="Khối">Khối</option>
+                <option value="Làng">Làng</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+            <div class="filter-bar" style="margin-top:9px;justify-content:space-between;">
+              <div class="filter-bar">
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;cursor:pointer;">
+                  <input type="checkbox" id="gsOnlyComments"> Có ghi chú rà soát
+                </label>
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;cursor:pointer;">
+                  <input type="checkbox" id="gsOnlyColE"> Có nguồn cột E
+                </label>
+                <button class="btn btn-sm" id="gsResetBtn">Đặt lại</button>
+              </div>
+              <div class="filter-bar">
+                <span id="gsResultCount" style="font-weight:700;font-size:12.5px;color:var(--color-primary);"></span>
+                <button class="btn btn-sm" id="gsExportCsv">Xuất CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:86px;">Cấp</th>
+                  <th>Tỉnh / TP</th>
+                  <th>Mã &amp; Tên Xã / Phường mới</th>
+                  <th>Sáp nhập từ (ĐVHC cũ)</th>
+                  <th>Thôn / TDP / Số lượng</th>
+                  <th style="width:80px;">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody id="gsTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="gsPager"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CELL COMMENTS AUDIT LOG -->
+      <section id="panel-comments" class="panel" role="tabpanel">
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-body">
+            <div class="filter-bar" style="justify-content:space-between;">
+              <div class="filter-bar" style="flex:1;">
+                <input type="search" id="cmtQuery" class="input" placeholder="Tìm trong 3.812 ghi chú rà soát (số QĐ, tên trước/sau, phụ lục...)" style="flex:1;min-width:240px;">
+                <select id="cmtProvince" class="select" style="max-width:210px;" aria-label="Lọc tỉnh"></select>
+                <select id="cmtScope" class="select" aria-label="Phạm vi ghi chú">
+                  <option value="">Mọi phạm vi</option>
+                  <option value="hamlet">Thôn / TDP</option>
+                  <option value="commune">Cấp Xã / Phường</option>
+                  <option value="province_summary">Tổng hợp Tỉnh (Sheet 00)</option>
+                  <option value="province_header">Tiêu đề Tỉnh</option>
+                </select>
+              </div>
+              <div class="filter-bar">
+                <span id="cmtCountLabel" style="font-weight:700;font-size:12.5px;color:var(--color-accent-text);"></span>
+                <button class="btn btn-sm" id="cmtExportCsv">Xuất CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:124px;">Trang tính &amp; Ô</th>
+                  <th style="width:180px;">Tỉnh / TP</th>
+                  <th style="width:195px;">Xã / Phường &amp; Thôn</th>
+                  <th>Nội dung ghi chú rà soát (Nguyên văn)</th>
+                </tr>
+              </thead>
+              <tbody id="cmtTbody"></tbody>
+            </table>
+          </div>
+          <div class="pager" id="cmtPager"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div>CSDL 3 cấp ĐVHC Việt Nam (34 Tỉnh/TP • 3.321 Cấp xã • 48.030 Thôn/TDP • 3.812 ghi chú) — Kết hợp dữ liệu sáp nhập &amp; GIS từ <a href="https://sapnhap.bando.com.vn/" target="_blank" rel="noopener noreferrer">sapnhap.bando.com.vn</a> (NXB TN-MT &amp; Bản đồ VN).</div>
+      <div>Modular Static API • GitHub Pages Ready • Cập nhật: <span id="footerDate">—</span></div>
+    </footer>
+  </div>
+</div>
+
+<!-- Modal Dialog -->
+<div class="modal-backdrop" id="cmtModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong id="modalTitle" style="font-size:14px;">Chi tiết ghi chú rà soát</strong>
+      <button class="btn btn-sm" id="modalCloseBtn" aria-label="Đóng hộp thoại">Đóng</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  if (window.location.protocol === "file:") {
+    var loader = document.getElementById("loader");
+    if (loader) {
+      loader.innerHTML =
+        '<div style="max-width:560px;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:12px;padding:22px 24px;text-align:left;box-shadow:0 12px 30px rgba(15,23,42,0.12);color:#0F172A;font-family:Segoe UI,system-ui,sans-serif;">' +
+          '<h2 style="margin:0 0 10px;color:#0F766E;font-size:17px;">Trình duyệt đang chặn chế độ Modular qua giao thức file://</h2>' +
+          '<p style="margin:0 0 10px;font-size:13.5px;line-height:1.55;">Phiên bản <strong>Modular + Bản đồ GIS (Phương án 3)</strong> dùng ES Modules và tải dữ liệu JSON động (<code>fetch()</code>), nên Chrome/Edge chặn khi nhấp đúp trực tiếp <code>index.html</code>.</p>' +
+          '<div style="background:#F1F5F9;border-left:3px solid #EA580C;padding:10px 12px;border-radius:6px;margin-bottom:12px;font-size:13px;line-height:1.6;">' +
+            '<strong>Cách mở đúng (1 giây):</strong><br>' +
+            '1. Nhấp đúp tệp <code>Mo-Ung-Dung.bat</code> ngay trong thư mục dự án (tự mở trình duyệt tại <code>http://127.0.0.1:8080</code>).<br>' +
+            '2. Hoặc đẩy lên <strong>GitHub Pages</strong> để chạy trực tiếp bằng đường dẫn <code>https://...</code>.' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<a href="./index.offline-v1.bak.html" style="display:inline-block;padding:8px 14px;border-radius:6px;background:#0F766E;color:#FFFFFF;font-weight:600;font-size:13px;text-decoration:none;">Mở bản Offline 1-file (không cần server)</a>' +
+          '</div>' +
+        '</div>';
+    }
+  }
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

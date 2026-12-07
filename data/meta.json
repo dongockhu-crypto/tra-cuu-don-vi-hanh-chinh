@@ -1,0 +1,52 @@
+{
+  "version": "3.0.0-modular-gis",
+  "builtAt": "2026-12-07 21:09:15",
+  "sourceGoogleSheet": "https://docs.google.com/spreadsheets/d/185BxmSbkVS6Gr0Z6lNc_VhmM0XlsWqDpFjEWLUsfk04/edit?gid=0#gid=0",
+  "sourceBando": "https://sapnhap.bando.com.vn/",
+  "sourceGisOpen": "https://github.com/thanglequoc/vietnamese-provinces-database",
+  "legalBasis": "Nghị quyết số 202/2025/QH15; 34 Nghị quyết UBTVQH; Quyết định số 19/2025/QĐ-TTg",
+  "totalProvinces": 34,
+  "totalCommunes": 3321,
+  "totalHamlets": 48030,
+  "totalHamletsDeclared": 48067,
+  "totalComments": 3812,
+  "totalAreaKm2": 331325.62,
+  "totalPopulation2025": 113571926,
+  "avgDensity": 342.8,
+  "matchedCommunesWithBando": 3321,
+  "fixedLeadingZeroCodes": 75,
+  "hamletTypeCounts": {
+    "Thôn": 20601,
+    "Tổ dân phố": 7939,
+    "Ấp": 6955,
+    "Khu phố": 4410,
+    "Bản": 3101,
+    "Xóm": 2636,
+    "Khóm": 451,
+    "Khác": 431,
+    "Khu vực": 397,
+    "Buôn": 396,
+    "Khối": 389,
+    "Làng": 324
+  },
+  "nationalRefs": [
+    {
+      "row": 41,
+      "col": "J",
+      "raw": "https://dantocphattrien.vietnamnet.vn/cong-bo-danh-sach-thon-vung-dtts-mien-nui-giai-doan-2026-2030-78681.html",
+      "urls": [
+        "https://dantocphattrien.vietnamnet.vn/cong-bo-danh-sach-thon-vung-dtts-mien-nui-giai-doan-2026-2030-78681.html"
+      ],
+      "notes": []
+    },
+    {
+      "row": 42,
+      "col": "J",
+      "raw": "https://luatvietnam.vn/tin-van-ban-moi/danh-sach-thon-dac-biet-kho-khan-giai-doan-2026-2030-tai-5-tinh-thanh-dot-2-186-114103-article.html",
+      "urls": [
+        "https://luatvietnam.vn/tin-van-ban-moi/danh-sach-thon-dac-biet-kho-khan-giai-doan-2026-2030-tai-5-tinh-thanh-dot-2-186-114103-article.html"
+      ],
+      "notes": []
+    }
+  ]
+}

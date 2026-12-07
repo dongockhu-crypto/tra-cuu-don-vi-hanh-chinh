@@ -1,0 +1,18 @@
+{
+  "builtAt": "2026-12-07 21:09:15",
+  "provincesMatched": 34,
+  "communesTotal": 3321,
+  "communesMatchedWithSapNhap": 3321,
+  "communesMatchRatePct": 100.0,
+  "fixedLeadingZeroCodes": 75,
+  "geoFeaturesCount": 34,
+  "unmatchedCommunes": [],
+  "fileSizesBytes": {
+    "meta.json": 1813,
+    "provinces.json": 33356,
+    "communes-index.json": 621303,
+    "hamlets-index.json": 2354761,
+    "comments.json": 2543857,
+    "vietnam-34-provinces.geojson": 126417
+  }
+}
