@@ -9,7 +9,7 @@ import sys
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 GITHUB_USER = "dongockhu-crypto"
-REPO_NAME = "don-vi-hanh-chinh"
+REPO_NAME = "tra-cuu-don-vi-hanh-chinh"
 PAGES_URL = f"https://{GITHUB_USER}.github.io/{REPO_NAME}/"
 
 
